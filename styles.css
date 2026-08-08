@@ -690,6 +690,14 @@ input[type="range"]::-moz-range-thumb {
   background: var(--bg-sunk); border: 1px solid var(--border-soft);
 }
 .drawer-status b { color: var(--text-soft); font-weight: 600; }
+.drawer-actions { padding-top: 14px; border-top: 1px solid var(--border-soft); }
+.btn-ghost {
+  width: 100%; padding: 9px; border-radius: 9px;
+  border: 1px solid var(--border);
+  color: var(--text-soft); font-size: .85rem; font-weight: 500;
+  transition: background .14s;
+}
+.btn-ghost:hover { background: var(--bg-hover); }
 .drawer-danger { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-soft); }
 .btn-ghost-danger {
   width: 100%; padding: 9px; border-radius: 9px;

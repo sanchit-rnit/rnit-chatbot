@@ -668,6 +668,34 @@
     }
   }
 
+  /* ── Export ───────────────────────────────────────────── */
+  function slugify(s) {
+    var slug = String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return slug.slice(0, 60) || "chat";
+  }
+  function downloadText(text, filename, mime) {
+    var blob = new Blob([text], { type: mime + ";charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function exportMarkdown() {
+    if (!msgs.length) { toast("This chat is already empty"); return; }
+    var title = (cur() || {}).title || "Untitled chat";
+    var lines = ["# " + title, ""];
+    msgs.forEach(function (m) {
+      var body = (m.role === "assistant" && m.error) ? "_Error: " + m.error + "_" : (m.content || "");
+      if (!body) return;
+      lines.push("## " + (m.role === "user" ? "You" : "Assistant"), "", body, "");
+    });
+    downloadText(lines.join("\n").trim() + "\n", slugify(title) + ".md", "text/markdown");
+  }
+
   function paint() {
     el.thread.innerHTML = "";
     var t = cur();
@@ -1410,6 +1438,11 @@
     save(LS_CFG, cfg);
     el.dot.className = "brand-dot";
     loadModels().then(loadCtx);
+  });
+
+  $("btn-export").addEventListener("click", function () {
+    closeDrawer();
+    exportMarkdown();
   });
 
   $("btn-clear").addEventListener("click", function () {
