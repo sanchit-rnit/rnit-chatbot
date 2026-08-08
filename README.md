@@ -36,7 +36,7 @@ The Mac holds up better than you'd expect: LM Studio batches concurrent requests
 serialising them. Measured with `gemma-4-26b-a4b`:
 
 | Concurrent users | Time each |
-|---|---|
+| --- | --- |
 | 1 | 13s |
 | 3 | 20s |
 | 6 | 61s for four, 84s for the last two |
@@ -54,7 +54,7 @@ and serving on the local network.
 ## Files
 
 | File | Purpose |
-|---|---|
+| --- | --- |
 | `index.html` | Markup and layout |
 | `styles.css` | All styling, light + dark theme |
 | `app.js` | Chat state, SSE streaming, settings, persistence |
@@ -81,7 +81,7 @@ allowance per person. This is worth internalising, because it's the thing most l
 break a busy day. Measured against the Mac at its current 8192:
 
 | Sent | Total demand | Result |
-|---|---|---|
+| --- | --- | --- |
 | one ~6k-token prompt | 6k | fine |
 | two ~3k-token prompts together | 6k | fine |
 | two ~6k-token prompts together | 12k | **both fail** |
@@ -116,7 +116,7 @@ LM Studio reuses its KV cache when a prompt starts with bytes it has already pro
 most of the win on a long chat. Measured on the Mac with a ~4.7k-token prompt:
 
 | Request | Time |
-|---|---|
+| --- | --- |
 | cold prefill | 7.9s |
 | same prefix, one turn appended | **4.4s** |
 | fresh content, same size | 8.9s |
@@ -159,7 +159,7 @@ to another machine. Each chat keeps its last 120 messages.
 ## Shortcuts
 
 | Key | Action |
-|---|---|
+| --- | --- |
 | `Enter` | Send |
 | `Shift+Enter` | Newline |
 | `/` | Focus the composer |
@@ -169,7 +169,7 @@ to another machine. Each chat keeps its last 120 messages.
 ## Storage keys
 
 | Key | Contents |
-|---|---|
+| --- | --- |
 | `rnit.threads.v1` | All conversations, each with its rolling compaction summary |
 | `rnit.cur.v1` | Which one is open |
 | `rnit.cfg.v1` | Settings (model, system prompt, theme, sidebar state) |
